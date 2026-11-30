@@ -43,9 +43,10 @@ def save_comparison(result, experiment_name, *, output_dir=None, parameters=None
     return path
 
 
-def _run_experiment(graph, name, *, source=None, target=None, output_dir=None, **parameters):
+def _run_experiment(graph, name, *, source=None, target=None, output_dir=None,
+                    verbose=False, **parameters):
     """Compare a graph, persist its report, and return the comparison."""
-    result = compare_graph(graph, source=source, target=target)
+    result = compare_graph(graph, source=source, target=target, verbose=verbose)
     parameters.update(
         nodes=graph.get_num_nodes(), arcs=graph.get_num_edges(),
         source_label=next(iter(graph.nodes)) if source is None else source,
@@ -79,7 +80,7 @@ def graph_to_road_network(graph: Graph) -> RoadNetwork:
     return RoadNetwork(nodes, tuple(roads))
 
 
-def compare_graph(graph: Graph, *, source=None, target=None) -> ComparisonResult:
+def compare_graph(graph: Graph, *, source=None, target=None, verbose=False) -> ComparisonResult:
     """Compare Dijkstra and CH for endpoints given as original graph labels.
 
     Defaults to the first and last nodes in insertion order. Result paths use
@@ -94,7 +95,7 @@ def compare_graph(graph: Graph, *, source=None, target=None) -> ComparisonResult
     if source not in node_ids or target not in node_ids:
         raise ValueError("Source and target must be existing graph node labels")
     network = graph_to_road_network(graph)
-    return compare_algorithms(network, node_ids[source], node_ids[target])
+    return compare_algorithms(network, node_ids[source], node_ids[target], verbose=verbose)
 
 
 def _generated_graph(generator, n, *, directed=False, seed=None, **parameters) -> Graph:
@@ -112,61 +113,61 @@ def _generated_graph(generator, n, *, directed=False, seed=None, **parameters) -
 
 
 def experiment_erdos_renyi(n, probability, *, directed=False, seed=None,
-                          source=None, target=None, output_dir=None) -> ComparisonResult:
+                          source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Compare routing on n Erdos-Renyi nodes with edge probability [0, 1]."""
     if not 0 <= probability <= 1:
         raise ValueError("probability must be between 0 and 1")
     graph = _generated_graph(gen_graphs.erdos_renyi, n, p=probability,
                              directed=directed, seed=seed)
     return _run_experiment(graph, "erdos_renyi", source=source, target=target,
-                           output_dir=output_dir, n=n, probability=probability,
+                           output_dir=output_dir, verbose=verbose, n=n, probability=probability,
                            directed=directed, seed=seed)
 
 
-def experiment_cycle(n, *, directed=False, seed=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_cycle(n, *, directed=False, seed=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Compare routing on a weighted cycle with n nodes."""
     graph = _generated_graph(gen_graphs.cycle, n, directed=directed, seed=seed)
     return _run_experiment(graph, "cycle", source=source, target=target,
-                           output_dir=output_dir, n=n, directed=directed, seed=seed)
+                           output_dir=output_dir, verbose=verbose, n=n, directed=directed, seed=seed)
 
 
-def experiment_complete_graph(n, *, directed=False, seed=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_complete_graph(n, *, directed=False, seed=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Compare routing on a complete weighted graph with n nodes."""
     graph = _generated_graph(gen_graphs.complete_graph, n, directed=directed, seed=seed)
     return _run_experiment(graph, "complete_graph", source=source, target=target,
-                           output_dir=output_dir, n=n, directed=directed, seed=seed)
+                           output_dir=output_dir, verbose=verbose, n=n, directed=directed, seed=seed)
 
 
-def experiment_path_graph(n, *, directed=False, seed=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_path_graph(n, *, directed=False, seed=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Compare routing on a weighted path with n nodes."""
     graph = _generated_graph(gen_graphs.path_graph, n, directed=directed, seed=seed)
     return _run_experiment(graph, "path_graph", source=source, target=target,
-                           output_dir=output_dir, n=n, directed=directed, seed=seed)
+                           output_dir=output_dir, verbose=verbose, n=n, directed=directed, seed=seed)
 
 
-def experiment_random_trees(n, *, directed=False, seed=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_random_trees(n, *, directed=False, seed=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Compare routing on a random weighted tree with n nodes."""
     graph = _generated_graph(gen_graphs.random_trees, n, directed=directed, seed=seed)
     return _run_experiment(graph, "random_trees", source=source, target=target,
-                           output_dir=output_dir, n=n, directed=directed, seed=seed)
+                           output_dir=output_dir, verbose=verbose, n=n, directed=directed, seed=seed)
 
 
 def experiment_balanced_trees(n, degree=3, *, directed=False, seed=None,
-                             source=None, target=None, output_dir=None) -> ComparisonResult:
+                             source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Compare routing on a balanced n-node tree with degree children per node."""
     if isinstance(degree, bool) or not isinstance(degree, int) or degree < 1:
         raise ValueError("degree must be a positive integer")
     graph = _generated_graph(gen_graphs.balanced_trees, n, degree=degree,
                              directed=directed, seed=seed)
     return _run_experiment(graph, "balanced_trees", source=source, target=target,
-                           output_dir=output_dir, n=n, degree=degree, directed=directed, seed=seed)
+                           output_dir=output_dir, verbose=verbose, n=n, degree=degree, directed=directed, seed=seed)
 
 
-def experiment_grid_graph(n, *, directed=False, seed=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_grid_graph(n, *, directed=False, seed=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Compare routing on an n-by-n grid containing n squared nodes."""
     graph = _generated_graph(gen_graphs.grid_graph, n, directed=directed, seed=seed)
     return _run_experiment(graph, "grid_graph", source=source, target=target,
-                           output_dir=output_dir, n=n, directed=directed, seed=seed)
+                           output_dir=output_dir, verbose=verbose, n=n, directed=directed, seed=seed)
 
 
 def load_tsv_graph(directory) -> Graph:
@@ -223,32 +224,32 @@ def load_tsv_graph(directory) -> Graph:
     return graph
 
 
-def experiment_california(*, data_dir=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_california(*, data_dir=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Load California TSVs and compare routing using original string endpoints."""
     graph = load_tsv_graph((REAL_LIFE_DIR if data_dir is None else Path(data_dir)) / "CA")
     return _run_experiment(graph, "california", source=source, target=target,
-                           output_dir=output_dir, dataset="CA", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
+                           output_dir=output_dir, verbose=verbose, dataset="CA", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
 
 
-def experiment_new_york(*, data_dir=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_new_york(*, data_dir=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Load New York TSVs and compare routing using original string endpoints."""
     graph = load_tsv_graph((REAL_LIFE_DIR if data_dir is None else Path(data_dir)) / "NY")
     return _run_experiment(graph, "new_york", source=source, target=target,
-                           output_dir=output_dir, dataset="NY", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
+                           output_dir=output_dir, verbose=verbose, dataset="NY", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
 
 
-def experiment_texas(*, data_dir=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_texas(*, data_dir=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Load Texas TSVs and compare routing using original string endpoints."""
     graph = load_tsv_graph((REAL_LIFE_DIR if data_dir is None else Path(data_dir)) / "TX")
     return _run_experiment(graph, "texas", source=source, target=target,
-                           output_dir=output_dir, dataset="TX", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
+                           output_dir=output_dir, verbose=verbose, dataset="TX", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
 
 
-def experiment_merged(*, data_dir=None, source=None, target=None, output_dir=None) -> ComparisonResult:
+def experiment_merged(*, data_dir=None, source=None, target=None, output_dir=None, verbose=False) -> ComparisonResult:
     """Load merged TSVs and compare routing using original string endpoints."""
     graph = load_tsv_graph((REAL_LIFE_DIR if data_dir is None else Path(data_dir)) / "merged")
     return _run_experiment(graph, "merged", source=source, target=target,
-                           output_dir=output_dir, dataset="merged", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
+                           output_dir=output_dir, verbose=verbose, dataset="merged", data_dir=REAL_LIFE_DIR if data_dir is None else data_dir)
 
 
 @dataclass(frozen=True)

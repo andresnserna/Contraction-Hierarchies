@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     if args.experiment is not None:
         try:
-            experiment_kwargs = {"output_dir": args.output_dir}
+            experiment_kwargs = {"output_dir": args.output_dir, "verbose": args.verbose}
             generated = args.experiment in {
                 "erdos_renyi", "cycle", "complete_graph", "path_graph", "random_trees",
                 "balanced_tree", "grid_graph",
