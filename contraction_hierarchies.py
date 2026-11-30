@@ -54,33 +54,52 @@ class ContractionHierarchy:
         self.is_preprocessed = False
         self._contracted: set[int] = set()
 
-    def _build_contracted_graph(self) -> None:
+    def _build_contracted_graph(self, counter: Counters | None = None) -> None:
         """Load original directed arcs and their effective travel-time weights."""
+        if counter is not None:
+            counter.progress("CH: initializing the graph used for contraction.")
         self.contracted_graph = {node_id: {} for node_id in self.network.nodes}
+
+        arc_count = 0
         for source, arcs in self.network.adjacency().items():
             for arc in arcs:
+                if counter is not None:
+                    counter.check_timeout()
                 edge = _CHEdge(source, arc.target, arc.weight)
                 old = self.contracted_graph[source].get(arc.target)
                 if old is None or edge.weight < old.weight:
                     self.contracted_graph[source][arc.target] = edge
+                arc_count += 1
+        if counter is not None:
+            counter.progress(f"CH: loaded {arc_count} directed arcs into the contraction graph.")
 
     def preprocess(self, counter: Counters | None = None) -> None:
         """Build the node hierarchy, shortcuts, and upward query graphs."""
         start_time = perf_counter()
         if counter is not None:
             counter.progress(f"CH: preprocessing started for {len(self.network.nodes)} nodes.")
-        
-        self._build_contracted_graph()
+
+        self._build_contracted_graph(counter=counter)
         self.rank.clear()
         self._contracted.clear()
         self.shortcuts_added = 0
+        if counter is not None:
+            counter.progress("CH: calculating node contraction order.")
         self.node_order = self.order_nodes(counter=counter)
+        if counter is not None:
+            counter.progress(f"CH: contraction order contains {len(self.node_order)} nodes.")
 
         for rank, node_id in enumerate(self.node_order):
+            if counter is not None:
+                counter.progress(f"CH: contracting node {rank + 1}/{len(self.node_order)} (node {node_id}).")   
+    
             self._contract_node(node_id, rank, counter=counter)
+        
             if counter is not None and (rank + 1) % 1000 == 0:
                 counter.progress(f"CH: contracted {rank + 1}/{len(self.node_order)} nodes.")
 
+        if counter is not None:
+            counter.progress("CH: building upward and downward query graphs.")
         self._build_upward_graphs()
         self.is_preprocessed = True
         
