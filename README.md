@@ -1,5 +1,31 @@
 # Contraction Hierarchies — CLI Guide
 
+## Run an experiment
+
+The `Contraction Hierarchies/project_cli.py` CLI can run any individual
+experiment from `experiments.py` and save a timestamped comparison report.
+Reports are written to `Contraction Hierarchies/results/` by default; use
+`--output-dir` to choose another directory. Each report includes the experiment
+settings and the Dijkstra/Contraction Hierarchies metrics.
+
+```sh
+python3 "Contraction Hierarchies/project_cli.py" --experiment erdos_renyi --n 100 --probability 0.2 --seed 7
+python3 "Contraction Hierarchies/project_cli.py" --experiment tx
+python3 "Contraction Hierarchies/project_cli.py" --experiment balanced_tree --n 100 --degree 3 --output-dir results/tree-runs
+```
+
+Available names are `erdos_renyi`, `cycle`, `complete_graph`, `path_graph`,
+`random_trees`, `balanced_tree`, `grid_graph`, `california`, `new_york`,
+`texas` (also `tx`), and `merged`. The TSV loading helper is not exposed as an
+experiment because the regional experiments load their own data.
+
+Generated experiments accept `--n` (default 100), `--seed`, and `--directed`.
+For `erdos_renyi`, `--probability` sets the edge probability (default 0.2).
+For `balanced_tree`, `--degree` sets the number of children per node (default
+3). For `grid_graph`, `--n` is the grid width and height, so the graph has
+`n²` nodes. Regional experiments use the bundled real-life TSV data.
+Run `python3 "Contraction Hierarchies/project_cli.py" --help` for CLI usage.
+
 This project models a road network as a directed, weighted graph and answers evacuation, all-pairs travel-time, and critical-road-closure queries. The command-line program is `Graphs as Networks/project_cli.py`.
 
 ## Run the program
