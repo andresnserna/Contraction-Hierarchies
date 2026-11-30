@@ -1,0 +1,43 @@
+Experiment: erdos_renyi
+Run (UTC): 20261130T184315.250476Z
+n: 200
+probability: 0.1
+directed: False
+seed: 7
+nodes: 200
+arcs: 3976
+source_label: 0
+target_label: 199
+
+=== Dijkstra ===
+Algorithm:          dijkstra
+Route:              0 -> 199
+Cost:               8
+Path:               0 -> 138 -> 44 -> 199
+Nodes Settled:      200
+Relaxations:        3976
+PQ Ops:             874
+Preprocessing Time: 0.000000s
+Original Edges:     3976
+CH Shortcuts:       0
+CH Stored Edges:    0
+CH Query Edges:     0
+Query Time:         0.000629s
+
+=== Contraction Hierarchies ===
+Algorithm:          ch
+Route:              0 -> 199
+Cost:               8
+Path:               0 -> 138 -> 44 -> 199
+Nodes Settled:      192
+Relaxations:        4197
+PQ Ops:             688
+Preprocessing Time: 12.787126s
+Original Edges:     3976
+CH Shortcuts:       5111
+CH Stored Edges:    8724
+CH Query Edges:     8724
+Query Time:         0.003925s
+
+Cost Agreement: MATCH
+Winner:         ch (fewer query operations (192 vs 200 nodes settled))

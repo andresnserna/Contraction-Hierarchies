@@ -326,25 +326,32 @@ def with_stop(counters: Counters, stop_event: Event) -> Counters:
 
 
 def main() -> None:
-    """Run all experiments in data/results/<function name>_<TEAMMATE_NAME>."""
+    """Compare generated graphs at increasing sizes, saving reports per size."""
     output_root = Path(__file__).resolve().parent / "data" / "results"
-    n = 100
+    node_counts = (25, 50, 100, 200)
+    grid_sizes = (5, 10, 15, 20)  # Side lengths: 25, 100, 225, 400 nodes.
     probability = 0.1
     degree = 3
-    grid_size = 10  # A 10-by-10 grid has 100 nodes.
     seed = 7
 
-    experiment_erdos_renyi(n, probability, seed=seed, output_dir=output_root / f"experiment_erdos_renyi_{TEAMMATE_NAME}")
-    experiment_cycle(n, seed=seed, output_dir=output_root / f"experiment_cycle_{TEAMMATE_NAME}")
-    experiment_complete_graph(n, seed=seed, output_dir=output_root / f"experiment_complete_graph_{TEAMMATE_NAME}")
-    experiment_path_graph(n, seed=seed, output_dir=output_root / f"experiment_path_graph_{TEAMMATE_NAME}")
-    experiment_random_trees(n, seed=seed, output_dir=output_root / f"experiment_random_trees_{TEAMMATE_NAME}")
-    experiment_balanced_trees(n, degree, seed=seed, output_dir=output_root / f"experiment_balanced_trees_{TEAMMATE_NAME}")
-    experiment_grid_graph(grid_size, seed=seed, output_dir=output_root / f"experiment_grid_graph_{TEAMMATE_NAME}")
-    experiment_california(output_dir=output_root / f"experiment_california_{TEAMMATE_NAME}")
-    experiment_new_york(output_dir=output_root / f"experiment_new_york_{TEAMMATE_NAME}")
-    experiment_texas(output_dir=output_root / f"experiment_texas_{TEAMMATE_NAME}")
-    experiment_merged(output_dir=output_root / f"experiment_merged_{TEAMMATE_NAME}")
+    for n in node_counts:
+        print(f"Running generated graph experiments with {n} nodes...", flush=True)
+        experiment_erdos_renyi(n, probability, seed=seed, output_dir=output_root / f"experiment_erdos_renyi_{TEAMMATE_NAME}" / f"n_{n}")
+        experiment_cycle(n, seed=seed, output_dir=output_root / f"experiment_cycle_{TEAMMATE_NAME}" / f"n_{n}")
+        experiment_complete_graph(n, seed=seed, output_dir=output_root / f"experiment_complete_graph_{TEAMMATE_NAME}" / f"n_{n}")
+        experiment_path_graph(n, seed=seed, output_dir=output_root / f"experiment_path_graph_{TEAMMATE_NAME}" / f"n_{n}")
+        experiment_random_trees(n, seed=seed, output_dir=output_root / f"experiment_random_trees_{TEAMMATE_NAME}" / f"n_{n}")
+        experiment_balanced_trees(n, degree, seed=seed, output_dir=output_root / f"experiment_balanced_trees_{TEAMMATE_NAME}" / f"n_{n}")
+
+    for grid_size in grid_sizes:
+        print(f"Running {grid_size}-by-{grid_size} grid experiment ({grid_size ** 2} nodes)...", flush=True)
+        experiment_grid_graph(grid_size, seed=seed, output_dir=output_root / f"experiment_grid_graph_{TEAMMATE_NAME}" / f"n_{grid_size}")
+
+    # Real-life runs are disabled while testing generated graph scaling.
+    # experiment_california(output_dir=output_root / f"experiment_california_{TEAMMATE_NAME}")
+    # experiment_new_york(output_dir=output_root / f"experiment_new_york_{TEAMMATE_NAME}")
+    # experiment_texas(output_dir=output_root / f"experiment_texas_{TEAMMATE_NAME}")
+    # experiment_merged(output_dir=output_root / f"experiment_merged_{TEAMMATE_NAME}")
 
 
 if __name__ == "__main__":

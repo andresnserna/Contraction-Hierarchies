@@ -1,0 +1,42 @@
+Experiment: grid_graph
+Run (UTC): 20261130T194505.720942Z
+n: 15
+directed: False
+seed: 7
+nodes: 225
+arcs: 840
+source_label: 0
+target_label: 224
+
+=== Dijkstra ===
+Algorithm:          dijkstra
+Route:              0 -> 224
+Cost:               167
+Path:               0 -> 15 -> 30 -> 45 -> 46 -> 61 -> 76 -> 77 -> 92 -> 93 -> 94 -> 95 -> 96 -> 97 -> 112 -> 127 -> 128 -> 143 -> 158 -> 173 -> 174 -> 189 -> 204 -> 219 -> 220 -> 221 -> 222 -> 223 -> 224
+Nodes Settled:      225
+Relaxations:        840
+PQ Ops:             560
+Preprocessing Time: 0.000000s
+Original Edges:     840
+CH Shortcuts:       0
+CH Stored Edges:    0
+CH Query Edges:     0
+Query Time:         0.000241s
+
+=== Contraction Hierarchies ===
+Algorithm:          ch
+Route:              0 -> 224
+Cost:               167
+Path:               0 -> 15 -> 30 -> 45 -> 46 -> 61 -> 76 -> 77 -> 92 -> 93 -> 94 -> 95 -> 96 -> 97 -> 112 -> 127 -> 128 -> 143 -> 158 -> 173 -> 174 -> 189 -> 204 -> 219 -> 220 -> 221 -> 222 -> 223 -> 224
+Nodes Settled:      226
+Relaxations:        865
+PQ Ops:             610
+Preprocessing Time: 0.064816s
+Original Edges:     840
+CH Shortcuts:       893
+CH Stored Edges:    1723
+CH Query Edges:     1723
+Query Time:         0.000848s
+
+Cost Agreement: MATCH
+Winner:         dijkstra (fewer query operations (225 vs 226 nodes settled))

@@ -1,0 +1,42 @@
+Experiment: cycle
+Run (UTC): 20261130T184136.906652Z
+n: 25
+directed: False
+seed: 7
+nodes: 25
+arcs: 50
+source_label: 0
+target_label: 24
+
+=== Dijkstra ===
+Algorithm:          dijkstra
+Route:              0 -> 24
+Cost:               8
+Path:               0 -> 24
+Nodes Settled:      25
+Relaxations:        50
+PQ Ops:             52
+Preprocessing Time: 0.000000s
+Original Edges:     50
+CH Shortcuts:       0
+CH Stored Edges:    0
+CH Query Edges:     0
+Query Time:         0.000050s
+
+=== Contraction Hierarchies ===
+Algorithm:          ch
+Route:              0 -> 24
+Cost:               8
+Path:               0 -> 24
+Nodes Settled:      26
+Relaxations:        35
+PQ Ops:             52
+Preprocessing Time: 0.000620s
+Original Edges:     50
+CH Shortcuts:       20
+CH Stored Edges:    70
+CH Query Edges:     70
+Query Time:         0.000114s
+
+Cost Agreement: MATCH
+Winner:         dijkstra (fewer query operations (25 vs 26 nodes settled))
