@@ -3,6 +3,6 @@
 __pycache__/
 
 # Downloaded road networks and generated TSV exports
-/data/real-life-examples/
+/data/real-life-examples/*
 
 *.pyc

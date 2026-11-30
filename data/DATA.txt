@@ -1,0 +1,42 @@
+Real life experiment datasets
+============================
+
+The large road network datasets used by the experiments are hosted outside
+this repository because of their size. Download them from the shared Google
+Drive folder:
+
+https://drive.google.com/drive/folders/1s6I_XpJP1XGeOTD8ttYc_KjddN8zZRQB?usp=share_link
+
+Setup performed
+---------------
+
+The downloaded archives were uncompressed, and the GraphML XML files were
+placed in:
+
+    Contraction Hierarchies/data/real-life-examples/
+
+The files are CA.xml, NY.xml, TX.xml, and merged.xml. They were converted to
+the TSV format expected by the experiment loader with read_data.py. For
+example, from the Contraction Hierarchies directory:
+
+    python3 read_data.py data/real-life-examples/CA.xml --output-dir data/real-life-examples/CA
+
+The same command was used for NY.xml, TX.xml, and merged.xml, changing the
+dataset name in both paths. Each conversion creates node.tsv and edges.tsv in
+the corresponding subdirectory. The XML files are already uncompressed, so
+the --decompress option is not needed. The XML files can be kept alongside
+the converted TSV folders.
+
+The experiment functions load these folders at runtime:
+
+    data/real-life-examples/CA/       --experiment california
+    data/real-life-examples/NY/       --experiment new_york
+    data/real-life-examples/TX/       --experiment tx  (or texas)
+    data/real-life-examples/merged/   --experiment merged
+
+Run these commands from the Contraction Hierarchies directory, for example:
+
+    python3 project_cli.py --experiment california
+
+Each experiment writes a timestamped comparison report to the project's
+results/ directory by default. Use --output-dir to choose another destination.
