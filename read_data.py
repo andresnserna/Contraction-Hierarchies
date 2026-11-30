@@ -3,6 +3,8 @@ import csv
 import math
 import shutil
 import xml.etree.ElementTree as ET
+# import zstandard as zstd
+
 
 from graph import Graph
 
@@ -144,7 +146,6 @@ def decompress_graph(path, output_dir=None):
         print(f"Skipping existing {destination}", flush=True)
         return destination
 
-    import zstandard as zstd
 
     destination_dir.mkdir(parents=True, exist_ok=True)
 
