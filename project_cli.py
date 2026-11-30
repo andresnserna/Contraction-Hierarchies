@@ -66,6 +66,11 @@ def _parser() -> argparse.ArgumentParser:
         "--counters", action="store_true",
         help="write operation, timing, and graph-size counters to counters.txt",
     )
+    parser.add_argument(
+        "--experiments", 
+        # action="store_true",
+        help="...",
+    )
     return parser
 
 
