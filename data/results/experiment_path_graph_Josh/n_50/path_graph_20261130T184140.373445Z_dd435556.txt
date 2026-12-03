@@ -1,0 +1,42 @@
+Experiment: path_graph
+Run (UTC): 20261130T184140.373445Z
+n: 50
+directed: False
+seed: 7
+nodes: 50
+arcs: 98
+source_label: 0
+target_label: 49
+
+=== Dijkstra ===
+Algorithm:          dijkstra
+Route:              0 -> 49
+Cost:               497
+Path:               0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 25 -> 26 -> 27 -> 28 -> 29 -> 30 -> 31 -> 32 -> 33 -> 34 -> 35 -> 36 -> 37 -> 38 -> 39 -> 40 -> 41 -> 42 -> 43 -> 44 -> 45 -> 46 -> 47 -> 48 -> 49
+Nodes Settled:      50
+Relaxations:        98
+PQ Ops:             100
+Preprocessing Time: 0.000000s
+Original Edges:     98
+CH Shortcuts:       0
+CH Stored Edges:    0
+CH Query Edges:     0
+Query Time:         0.000036s
+
+=== Contraction Hierarchies ===
+Algorithm:          ch
+Route:              0 -> 49
+Cost:               497
+Path:               0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13 -> 14 -> 15 -> 16 -> 17 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 25 -> 26 -> 27 -> 28 -> 29 -> 30 -> 31 -> 32 -> 33 -> 34 -> 35 -> 36 -> 37 -> 38 -> 39 -> 40 -> 41 -> 42 -> 43 -> 44 -> 45 -> 46 -> 47 -> 48 -> 49
+Nodes Settled:      51
+Relaxations:        49
+PQ Ops:             102
+Preprocessing Time: 0.000410s
+Original Edges:     98
+CH Shortcuts:       0
+CH Stored Edges:    98
+CH Query Edges:     98
+Query Time:         0.000101s
+
+Cost Agreement: MATCH
+Winner:         dijkstra (fewer query operations (50 vs 51 nodes settled))

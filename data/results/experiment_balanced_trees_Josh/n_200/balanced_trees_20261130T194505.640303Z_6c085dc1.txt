@@ -1,0 +1,43 @@
+Experiment: balanced_trees
+Run (UTC): 20261130T194505.640303Z
+n: 200
+degree: 3
+directed: False
+seed: 7
+nodes: 200
+arcs: 398
+source_label: 0
+target_label: 199
+
+=== Dijkstra ===
+Algorithm:          dijkstra
+Route:              0 -> 199
+Cost:               63
+Path:               0 -> 1 -> 6 -> 21 -> 66 -> 199
+Nodes Settled:      200
+Relaxations:        398
+PQ Ops:             400
+Preprocessing Time: 0.000000s
+Original Edges:     398
+CH Shortcuts:       0
+CH Stored Edges:    0
+CH Query Edges:     0
+Query Time:         0.000168s
+
+=== Contraction Hierarchies ===
+Algorithm:          ch
+Route:              0 -> 199
+Cost:               63
+Path:               0 -> 1 -> 6 -> 21 -> 66 -> 199
+Nodes Settled:      201
+Relaxations:        13399
+PQ Ops:             1064
+Preprocessing Time: 404.726074s
+Original Edges:     398
+CH Shortcuts:       26400
+CH Stored Edges:    26798
+CH Query Edges:     26798
+Query Time:         0.011145s
+
+Cost Agreement: MATCH
+Winner:         dijkstra (fewer query operations (200 vs 201 nodes settled))

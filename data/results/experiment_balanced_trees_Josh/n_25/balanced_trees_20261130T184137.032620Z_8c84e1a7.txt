@@ -1,0 +1,43 @@
+Experiment: balanced_trees
+Run (UTC): 20261130T184137.032620Z
+n: 25
+degree: 3
+directed: False
+seed: 7
+nodes: 25
+arcs: 48
+source_label: 0
+target_label: 24
+
+=== Dijkstra ===
+Algorithm:          dijkstra
+Route:              0 -> 24
+Cost:               13
+Path:               0 -> 2 -> 7 -> 24
+Nodes Settled:      25
+Relaxations:        48
+PQ Ops:             50
+Preprocessing Time: 0.000000s
+Original Edges:     48
+CH Shortcuts:       0
+CH Stored Edges:    0
+CH Query Edges:     0
+Query Time:         0.000067s
+
+=== Contraction Hierarchies ===
+Algorithm:          ch
+Route:              0 -> 24
+Cost:               13
+Path:               0 -> 2 -> 7 -> 24
+Nodes Settled:      26
+Relaxations:        216
+PQ Ops:             88
+Preprocessing Time: 0.025816s
+Original Edges:     48
+CH Shortcuts:       384
+CH Stored Edges:    432
+CH Query Edges:     432
+Query Time:         0.000196s
+
+Cost Agreement: MATCH
+Winner:         dijkstra (fewer query operations (25 vs 26 nodes settled))
